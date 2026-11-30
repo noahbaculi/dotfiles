@@ -54,22 +54,48 @@
       "Edit(**/.env.development)",
       "Edit(**/.env.production)",
       "Edit(**/.env.staging)",
-      "Edit(**/.env.test)"
+      "Edit(**/.env.test)",
+      "mcp__claude_ai_Notion__notion-create-pages",
+      "mcp__claude_ai_Notion__notion-update-page",
+      "mcp__claude_ai_Notion__notion-move-pages",
+      "mcp__claude_ai_Notion__notion-duplicate-page",
+      "mcp__claude_ai_Notion__notion-delete-pages",
+      "mcp__claude_ai_Notion__notion-restore-pages",
+      "mcp__claude_ai_Notion__notion-restore-version",
+      "mcp__claude_ai_Notion__notion-create-database",
+      "mcp__claude_ai_Notion__notion-update-data-source",
+      "mcp__claude_ai_Notion__notion-delete-databases",
+      "mcp__claude_ai_Notion__notion-create-view",
+      "mcp__claude_ai_Notion__notion-update-view",
+      "mcp__claude_ai_Notion__notion-create-folder",
+      "mcp__claude_ai_Notion__notion-update-folder",
+      "mcp__claude_ai_Notion__notion-create-comment",
+      "mcp__claude_ai_Notion__notion-update-comment",
+      "mcp__claude_ai_Notion__notion-delete-comment",
+      "mcp__claude_ai_Notion__notion-set-comment-reaction",
+      "mcp__claude_ai_Notion__notion-set-discussion-resolved",
+      "mcp__claude_ai_Notion__notion-create-suggested-edit",
+      "mcp__claude_ai_Notion__notion-resolve-suggested-edit",
+      "mcp__claude_ai_Notion__notion-create-attachment",
+      "mcp__claude_ai_Notion__notion-create-file-upload",
+      "mcp__claude_ai_Notion__notion-create-meeting-note",
+      "mcp__claude_ai_Notion__notion-convert-to-meetings-database",
+      "mcp__claude_ai_Notion__notion-link-meeting-note-to-calendar-event",
+      "mcp__claude_ai_Notion__notion-calendar-create-events",
+      "mcp__claude_ai_Notion__notion-calendar-update-events",
+      "mcp__claude_ai_Notion__notion-calendar-cancel-events",
+      "mcp__claude_ai_Notion__notion-spawn-session",
+      "mcp__claude_ai_Notion__notion-send-message-to-session",
+      "mcp__claude_ai_Notion__notion-stop-session",
+      "mcp__claude_ai_Notion__notion-convert-page-to-skill",
+      "mcp__claude_ai_Notion__notion-upload-skill",
+      "mcp__claude_ai_Notion__notion-update-skill-settings",
+      "mcp__claude_ai_Notion__notion-update-page-favorites",
+      "mcp__claude_ai_Notion__notion-update-sidebar-tabs",
+      "mcp__claude_ai_Notion__notion-complete-mcp-setup"
     ]
   },
-{{- if .work }}
   "model": "opus",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "xhigh"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-{{- else }}
-  "model": "opus",
-{{- end }}
   "hooks": {
     "PreToolUse": [
       {
@@ -89,11 +115,6 @@
             "type": "command",
             "command": "~/.config/crush/hooks/guard-git-gh.sh",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "~/.config/crush/hooks/guard-pgrx.sh",
-            "timeout": 5
           }
         ]
       },
@@ -102,7 +123,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{{ if .work }}NODE_USE_SYSTEM_CA=1 {{ end }}bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js --hook"
+            "command": "bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js --hook"
           },
           {
             "type": "command",
@@ -126,7 +147,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{{ if .work }}NODE_USE_SYSTEM_CA=1 {{ end }}bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js --hook"
+            "command": "bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js --hook"
           }
         ]
       }
@@ -134,7 +155,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "{{ if .work }}NODE_USE_SYSTEM_CA=1 {{ end }}bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js",
+    "command": "bun ~/.local/share/mise/installs/npm-ccstatusline/latest/node_modules/ccstatusline/dist/ccstatusline.js",
     "padding": 0,
     "refreshInterval": 10
   },
@@ -154,9 +175,7 @@
     }
   },
   "syntaxHighlightingDisabled": false,
-{{- if not .work }}
   "effortLevel": "medium",
-{{- end }}
   "tui": "fullscreen",
   "voice": {
     "enabled": false,

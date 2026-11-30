@@ -35,11 +35,11 @@ chezmoi init --apply noahbaculi
 
 `chezmoi init` prompts once per machine for three trait flags and stores the answers in `~/.config/chezmoi/chezmoi.toml`. Re-running `init` only asks for flags the machine is missing.
 
-| Flag      | Question it answers              | What it gates                                                                                                                                                                                                                                                                 |
-| --------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dev_env` | Do I write code here?            | Rust via rustup, dev mise tools, Claude Code configuration (`.claude/`), agentic skill sources in `~/.agents/`, the shared `AGENTS.md` plus Crush, Maki, and ccstatusline configs                                                                                             |
-| `gui`     | Does it have a display?          | Coding fonts (Maple Mono, Monaspace) on Linux; macOS always installs them                                                                                                                                                                                                     |
-| `work`    | Is this an EnterpriseDB machine? | Switches `.claude/settings.json` to the work model and the Netskope CA for ccstatusline, adds the EnterpriseDB section to `AGENTS.md`, exports `NODE_USE_SYSTEM_CA=1` so bun trusts the Netskope TLS interception CA, and installs the HAPI CLI and hub (`github:tiann/hapi`) |
+| Flag      | Question it answers         | What it gates                                                                                                                                                                                       |
+| --------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev_env` | Do I write code here?       | Rust via rustup, dev mise tools, Claude Code configuration (`.claude/`), agentic skill sources in `~/.agents/`, the shared `AGENTS.md` plus Crush, Maki, and ccstatusline configs                   |
+| `gui`     | Does it have a display?     | Coding fonts (Maple Mono, Monaspace) on Linux; macOS always installs them                                                                                                                           |
+| `work`    | Is this a Supabase machine? | Installs the HAPI CLI and hub (`github:tiann/hapi`) with the `c` abbr, adds the pgrx and `pgxs-extensions` agent skills, and leaves `~/.config/ccstatusline` unmanaged for a hand-tuned work layout |
 
 For non-interactive setup, pass the answers as flags:
 

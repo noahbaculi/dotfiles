@@ -2,8 +2,8 @@
 --   * any of the first 100 lines exceeds 5000 chars (primary case), OR
 --   * file size > 5 MB (safety net for huge files of any shape).
 --
--- AIDB's pg_regress fixtures pack byte arrays onto single lines (130K+ chars)
--- inside tiny files, so size-only detection misses them.
+-- Fixtures such as pg_regress output can pack byte arrays onto single lines
+-- (130K+ chars) inside tiny files, so size-only detection misses them.
 
 local LINE_LENGTH_LIMIT = 5000
 local LINES_TO_SAMPLE = 100

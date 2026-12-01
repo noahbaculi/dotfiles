@@ -78,7 +78,13 @@ if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
 fi
 chezmoi update
 # Headless restore to the lockfile; the bang blocks until plugins finish
-nvim --headless '+Lazy! restore' +qa
+nvim_log=$(nvim --headless '+Lazy! restore' +qa 2>&1) || { printf '%s\\n' "$nvim_log" >&2; exit 1; }
+# Show the log only on plugin errors, which still exit 0
+if printf '%s\\n' "$nvim_log" | grep -Eqi 'error|failed'; then
+  printf '%s\\n' "$nvim_log" >&2
+else
+  echo "nvim plugins restored"
+fi
 {{- if eq .chezmoi.os "linux" }}
 # Early so the sudo prompt lands at the start, not after the slow steps
 sudo apt update -y

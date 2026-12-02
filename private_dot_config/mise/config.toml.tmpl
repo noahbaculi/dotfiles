@@ -77,13 +77,13 @@ if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
   export GITHUB_TOKEN
 fi
 chezmoi update
-# Headless restore to the lockfile; the bang blocks until plugins finish
-nvim_log=$(nvim --headless '+Lazy! restore' +qa 2>&1) || { printf '%s\\n' "$nvim_log" >&2; exit 1; }
-# Show the log only on plugin errors, which still exit 0
-if printf '%s\\n' "$nvim_log" | grep -Eqi 'error|failed'; then
-  printf '%s\\n' "$nvim_log" >&2
-else
+# Restore plugins to the lockfile with Lazy's headless output off, as its own
+# minit.lua does. Prints each failed plugin and exits 1.
+lazy_restore='lua local C = require("lazy.core.config"); C.options.headless = {}; require("lazy.manage").restore({ wait = true, show = false }); local bad = {}; for _, p in pairs(C.plugins) do for _, t in ipairs(p._.tasks or {}) do if t:has_errors() then table.insert(bad, p.name .. ": " .. t:output(vim.log.levels.ERROR)) end end end; if #bad > 0 then io.stderr:write(table.concat(bad, "\\n") .. "\\n"); vim.cmd("cquit 1") end'
+if nvim --headless -c "$lazy_restore" -c qa; then
   echo "nvim plugins restored"
+else
+  echo "nvim plugin restore failed, continuing" >&2
 fi
 {{- if eq .chezmoi.os "linux" }}
 # Early so the sudo prompt lands at the start, not after the slow steps
